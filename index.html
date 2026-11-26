@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nedia - Student Alarm & Study Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body id="app-body">
+  <div class="overlay"></div>
+  <div class="container">
+    <header>
+      <h1>Nedia Hub</h1>
+      <p id="greeting">Good day, Student!</p>
+    </header>
+
+    <!-- Theme & Background Customizer -->
+    <section class="card customizer-card">
+      <h2>🎨 Interface & Background</h2>
+      <div class="button-group">
+        <button class="theme-btn" data-theme="dark">Dark Theme</button>
+        <button class="theme-btn" data-theme="neon">Neon Theme</button>
+        <button class="theme-btn" data-theme="sunset">Sunset Theme</button>
+        <button id="bg-img-btn" class="action-btn">New Background Image 🌄</button>
+      </div>
+    </section>
+
+    <!-- Study Timer Section -->
+    <section class="card timer-card">
+      <h2>⏱️ Study Timer</h2>
+      <div class="timer-display">
+        <span id="minutes">25</span>:<span id="seconds">00</span>
+      </div>
+      <div class="timer-inputs">
+        <label>Set Custom Minutes: <input type="number" id="custom-min" value="25" min="1" max="180"></label>
+      </div>
+      <div class="button-group">
+        <button id="start-timer" class="action-btn">Start</button>
+        <button id="pause-timer" class="action-btn">Pause</button>
+        <button id="reset-timer" class="action-btn">Reset</button>
+      </div>
+    </section>
+
+    <!-- Alarm & Audio Section -->
+    <section class="card alarm-card">
+      <h2>⏰ Alarm & Audio Manager</h2>
+      <div class="alarm-inputs">
+        <label>Set Alarm Time: <input type="time" id="alarm-time-input"></label>
+        <label>Select Custom Audio / Music: 
+          <input type="file" id="audio-file-input" accept="audio/*">
+        </label>
+      </div>
+      <button id="set-alarm-btn" class="action-btn primary-btn">Set Alarm</button>
+    </section>
+
+    <!-- Alarm History Section -->
+    <section class="card history-card">
+      <h2>📜 Alarm History</h2>
+      <ul id="alarm-history-list">
+        <!-- History items populated dynamically -->
+      </ul>
+      <button id="clear-history-btn" class="danger-btn">Clear History</button>
+    </section>
+
+    <!-- PWA Install Button -->
+    <button id="install-btn" style="display: none;" class="install-app-btn">📱 Install Nedia App</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
